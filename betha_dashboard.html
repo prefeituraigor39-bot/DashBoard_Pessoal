@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Betha Protocolo — Setor Pessoal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080b10;
+  --s1:#0d1117;
+  --s2:#111827;
+  --s3:#1a2236;
+  --border:#1f2d42;
+  --border2:#2a3d57;
+  --amber:#f5a623;
+  --amber-lt:#fbbf24;
+  --amber-dk:#92600e;
+  --amber-bg:rgba(245,166,35,.08);
+  --amber-bg2:rgba(245,166,35,.14);
+  --teal:#2dd4bf;
+  --teal-bg:rgba(45,212,191,.08);
+  --red:#f87171;
+  --red-bg:rgba(248,113,113,.08);
+  --green:#4ade80;
+  --green-bg:rgba(74,222,128,.08);
+  --blue:#60a5fa;
+  --blue-bg:rgba(96,165,250,.08);
+  --text:#dde6f0;
+  --text2:#8fa3bc;
+  --text3:#4d6480;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans',sans-serif;
+}
+
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;overflow:hidden}
+
+/* LAYOUT */
+.app{display:grid;grid-template-rows:52px 72px 1fr;height:100vh}
+.body-row{display:grid;grid-template-columns:240px 1fr;overflow:hidden}
+
+/* TOPBAR */
+.topbar{
+  background:var(--s1);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0;padding:0 20px;
+  position:relative;overflow:hidden;
+}
+.topbar::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,var(--amber) 30%,var(--amber-lt) 50%,var(--amber) 70%,transparent 100%);
+  opacity:.5;
+}
+.logo{
+  font-family:var(--mono);font-size:15px;font-weight:600;
+  color:var(--amber);letter-spacing:.05em;
+}
+.logo span{color:var(--text3);font-weight:400}
+.topbar-div{width:1px;height:20px;background:var(--border2);margin:0 16px}
+.topbar-tag{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--text3);text-transform:uppercase}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 0 rgba(74,222,128,.5);
+  animation:dot-pulse 2.5s ease infinite;
+}
+.status-dot.idle{background:var(--text3);box-shadow:none;animation:none}
+.status-dot.err{background:var(--red);animation:none}
+@keyframes dot-pulse{
+  0%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}
+  70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}
+  100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}
+}
+.status-txt{font-family:var(--mono);font-size:11px;color:var(--text2);letter-spacing:.08em}
+.clock-txt{font-family:var(--mono);font-size:12px;color:var(--text3);padding-left:16px;border-left:1px solid var(--border2)}
+
+/* STATS BAR */
+.statsbar{
+  background:var(--s1);border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat-cell{
+  padding:12px 20px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;justify-content:center;position:relative;
+  overflow:hidden;
+}
+.stat-cell:last-child{border-right:none}
+.stat-cell::before{
+  content:'';position:absolute;bottom:0;left:0;width:var(--w,0%);height:2px;
+  background:var(--amber);transition:width 1s cubic-bezier(.4,0,.2,1);
+}
+.stat-num{
+  font-family:var(--mono);font-size:26px;font-weight:600;line-height:1;
+  color:var(--amber);transition:color .3s;
+}
+.stat-num.g{color:var(--green)}
+.stat-num.r{color:var(--red)}
+.stat-num.b{color:var(--blue)}
+.stat-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-top:5px;font-family:var(--mono)}
+
+/* SIDEBAR */
+.sidebar{
+  background:var(--s1);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow-y:auto;
+}
+.nav-grp{padding:14px 0 4px}
+.nav-grp-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);padding:0 16px 6px}
+.nav-btn{
+  display:flex;align-items:center;gap:10px;padding:9px 16px;
+  cursor:pointer;font-size:12px;font-family:var(--mono);color:var(--text2);
+  border-left:2px solid transparent;letter-spacing:.04em;
+  transition:background .12s,color .12s,border-color .12s;
+  user-select:none;
+}
+.nav-btn i{font-size:15px;flex-shrink:0}
+.nav-btn:hover{background:var(--amber-bg);color:var(--text)}
+.nav-btn.active{border-left-color:var(--amber);color:var(--amber);background:var(--amber-bg)}
+.nav-div{height:1px;background:var(--border);margin:6px 16px}
+.run-btn{
+  display:flex;align-items:center;gap:10px;padding:10px 16px;margin:12px 14px 6px;
+  background:var(--amber);color:#000;font-family:var(--mono);font-size:11px;
+  font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  border:none;cursor:pointer;border-radius:3px;transition:background .12s,transform .1s;
+}
+.run-btn:hover{background:var(--amber-lt)}
+.run-btn:active{transform:scale(.98)}
+.run-btn.stop{background:var(--red-bg);color:var(--red);border:1px solid rgba(248,113,113,.25)}
+.run-btn.stop:hover{background:rgba(248,113,113,.15)}
+.cred-box{padding:14px;border-top:1px solid var(--border);margin-top:auto}
+.cred-ttl{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.inp{
+  width:100%;background:var(--s2);border:1px solid var(--border);
+  color:var(--text);font-family:var(--mono);font-size:12px;
+  padding:7px 10px;border-radius:3px;outline:none;margin-bottom:7px;
+  transition:border-color .15s;
+}
+.inp:focus{border-color:var(--amber)}
+.inp::placeholder{color:var(--text3)}
+.btn-sec{
+  width:100%;background:transparent;border:1px solid var(--border2);
+  color:var(--text2);font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  padding:8px;cursor:pointer;border-radius:3px;transition:all .12s;
+}
+.btn-sec:hover{border-color:var(--amber);color:var(--amber)}
+
+/* CONTENT */
+.content{display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.tab-row{display:flex;background:var(--s1);border-bottom:1px solid var(--border)}
+.tab{
+  padding:13px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text3);cursor:pointer;
+  border-bottom:2px solid transparent;display:flex;align-items:center;gap:8px;
+  transition:color .12s,border-color .12s;
+}
+.tab:hover{color:var(--text2)}
+.tab.active{color:var(--amber);border-bottom-color:var(--amber)}
+.tab i{font-size:14px}
+.panel{flex:1;overflow-y:auto;padding:18px 22px;display:none}
+.panel.active{display:block}
+
+/* LOG */
+.log-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.log-hdr-ttl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.log-area{
+  background:var(--s1);border:1px solid var(--border);border-radius:4px;
+  height:calc(100vh - 290px);overflow-y:auto;padding:12px 14px;
+  font-family:var(--mono);font-size:12px;line-height:1.9;
+}
+.log-line{display:flex;gap:12px;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.lt{color:var(--text3);flex-shrink:0;font-size:11px}
+.lv-ok{color:var(--green)}
+.lv-err{color:var(--red)}
+.lv-warn{color:var(--amber)}
+.lv-info{color:var(--blue)}
+.lv-dim{color:var(--text3)}
+.lv-norm{color:var(--text2)}
+
+/* CARDS GRID */
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mini-card{
+  background:var(--s2);border:1px solid var(--border);border-radius:4px;
+  padding:12px 14px;
+}
+.mc-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.mc-val{font-family:var(--mono);font-size:13px;color:var(--text)}
+
+/* MAPEAMENTO */
+.toolbar{display:flex;gap:8px;margin-bottom:12px;align-items:center}
+.srch{
+  flex:1;background:var(--s2);border:1px solid var(--border);
+  color:var(--text);font-family:var(--mono);font-size:12px;
+  padding:8px 12px;border-radius:3px;outline:none;
+}
+.srch:focus{border-color:var(--amber)}
+.srch::placeholder{color:var(--text3)}
+.tbtn{
+  background:transparent;border:1px solid var(--border2);color:var(--text2);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  padding:7px 14px;cursor:pointer;border-radius:3px;white-space:nowrap;
+  display:flex;align-items:center;gap:6px;transition:all .12s;
+}
+.tbtn:hover{border-color:var(--amber);color:var(--amber)}
+.tbtn.primary{background:var(--amber);color:#000;border-color:var(--amber);font-weight:600}
+.tbtn.primary:hover{background:var(--amber-lt)}
+.tbl-wrap{border:1px solid var(--border);border-radius:4px;overflow:auto;max-height:calc(100vh - 280px)}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+thead{position:sticky;top:0;z-index:2}
+th{
+  background:var(--s2);padding:10px 14px;text-align:left;
+  font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text3);font-weight:400;border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+td{
+  padding:9px 14px;border-bottom:1px solid rgba(31,45,66,.5);
+  vertical-align:middle;
+}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(245,166,35,.03)}
+.badge-id{
+  font-family:var(--mono);font-size:11px;font-weight:600;
+  background:var(--amber-bg);color:var(--amber);
+  padding:2px 8px;border-radius:2px;letter-spacing:.06em;
+  border:1px solid var(--amber-dk);
+}
+.badge-assunto{
+  font-family:var(--sans);font-size:11px;color:var(--text2);letter-spacing:.02em;
+}
+.tag-user{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--teal-bg);color:var(--teal);
+  padding:3px 8px;border-radius:2px;font-size:11px;
+  border:1px solid rgba(45,212,191,.15);margin:2px;
+}
+.tag-rm{
+  cursor:pointer;color:var(--text3);font-size:14px;line-height:1;
+  transition:color .1s;margin-left:1px;
+}
+.tag-rm:hover{color:var(--red)}
+.add-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  background:transparent;border:1px dashed var(--border2);
+  color:var(--text3);font-family:var(--mono);font-size:11px;
+  padding:3px 9px;border-radius:2px;cursor:pointer;margin:2px;
+  transition:all .12s;
+}
+.add-tag:hover{border-color:var(--amber);color:var(--amber)}
+.row-acts{display:flex;gap:5px;opacity:0;transition:opacity .12s}
+tr:hover .row-acts{opacity:1}
+.act{
+  background:none;border:1px solid var(--border);color:var(--text3);
+  font-family:var(--mono);font-size:10px;padding:3px 9px;
+  cursor:pointer;border-radius:2px;transition:all .12s;letter-spacing:.04em;
+}
+.act:hover{border-color:var(--amber);color:var(--amber)}
+.act.del:hover{border-color:var(--red);color:var(--red)}
+
+/* CONFIG */
+.cfg-card{
+  background:var(--s2);border:1px solid var(--border);border-radius:4px;
+  padding:16px 18px;margin-bottom:12px;
+}
+.cfg-ttl{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.row-cfg{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.row-cfg label{font-family:var(--mono);font-size:11px;color:var(--text2);min-width:120px}
+.row-cfg input[type=range]{flex:1;accent-color:var(--amber);cursor:pointer}
+.row-cfg .val{font-family:var(--mono);font-size:13px;color:var(--amber);min-width:38px;text-align:right}
+.rule-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid rgba(31,45,66,.5);
+  font-family:var(--mono);font-size:12px;
+}
+.rule-row:last-child{border-bottom:none}
+.pill-on{background:var(--green-bg);color:var(--green);font-size:10px;padding:2px 8px;border-radius:2px;border:1px solid rgba(74,222,128,.2);letter-spacing:.08em}
+.sys-row{
+  display:flex;gap:8px;padding:6px 0;
+  font-family:var(--mono);font-size:12px;border-bottom:1px solid rgba(31,45,66,.4);
+}
+.sys-row:last-child{border-bottom:none}
+.sys-k{color:var(--text3);min-width:140px}
+.sys-v{color:var(--amber)}
+
+/* MODAL */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.75);
+  z-index:200;display:none;align-items:center;justify-content:center;
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--s2);border:1px solid var(--border);
+  border-top:2px solid var(--amber);border-radius:4px;
+  width:440px;max-width:95vw;overflow:hidden;
+  animation:modal-in .2s cubic-bezier(.4,0,.2,1);
+}
+@keyframes modal-in{from{transform:scale(.95) translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+.modal-hdr{
+  padding:15px 18px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--border);
+}
+.modal-ttl{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--amber);text-transform:uppercase}
+.modal-x{background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer;line-height:1;font-family:var(--mono)}
+.modal-x:hover{color:var(--text)}
+.modal-body{padding:18px}
+.modal-ftr{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
+.mf-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:6px}
+.mf-inp{
+  width:100%;background:var(--s1);border:1px solid var(--border);
+  color:var(--text);font-family:var(--mono);font-size:12px;
+  padding:8px 11px;border-radius:3px;outline:none;margin-bottom:12px;
+}
+.mf-inp:focus{border-color:var(--amber)}
+.mf-sel{
+  width:100%;background:var(--s1);border:1px solid var(--border);
+  color:var(--text);font-family:var(--mono);font-size:12px;
+  padding:8px 11px;border-radius:3px;outline:none;margin-bottom:12px;
+  cursor:pointer;
+}
+.mf-sel:focus{border-color:var(--amber)}
+.mf-sel option{background:var(--s1)}
+.mbtn{
+  background:var(--amber);color:#000;font-family:var(--mono);font-size:11px;
+  font-weight:600;letter-spacing:.08em;padding:9px 20px;
+  border:none;cursor:pointer;border-radius:3px;transition:background .12s;
+}
+.mbtn:hover{background:var(--amber-lt)}
+.mbtn.cancel{background:transparent;border:1px solid var(--border2);color:var(--text2)}
+.mbtn.cancel:hover{border-color:var(--amber);color:var(--amber)}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:22px;right:22px;
+  background:var(--s2);border:1px solid var(--border);border-left:3px solid var(--amber);
+  color:var(--text);font-family:var(--mono);font-size:12px;
+  padding:11px 16px;border-radius:3px;z-index:999;
+  transform:translateY(12px);opacity:0;pointer-events:none;
+  transition:all .25s cubic-bezier(.4,0,.2,1);max-width:320px;
+}
+.toast.show{transform:none;opacity:1}
+.toast.err-t{border-left-color:var(--red)}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:48px 0;color:var(--text3)}
+.empty-state i{font-size:36px;display:block;margin-bottom:10px;color:var(--border2)}
+.empty-state p{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <span class="logo">BETHA<span>.protocolo</span></span>
+    <div class="topbar-div"></div>
+    <span class="topbar-tag">Setor Pessoal · Automação</span>
+    <div class="topbar-right">
+      <div class="status-dot idle" id="dot"></div>
+      <span class="status-txt" id="status-txt">AGUARDANDO</span>
+      <span class="clock-txt" id="clock">--:--:--</span>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="statsbar">
+    <div class="stat-cell" id="sc-ok" style="--w:0%">
+      <div class="stat-num g" id="sv-ok">0</div>
+      <div class="stat-lbl">processos ok</div>
+    </div>
+    <div class="stat-cell" id="sc-err" style="--w:0%">
+      <div class="stat-num r" id="sv-err">0</div>
+      <div class="stat-lbl">com erro</div>
+    </div>
+    <div class="stat-cell" id="sc-ciclos" style="--w:0%">
+      <div class="stat-num b" id="sv-ciclos">0</div>
+      <div class="stat-lbl">ciclos executados</div>
+    </div>
+    <div class="stat-cell" style="--w:0%">
+      <div class="stat-num" id="sv-next">—</div>
+      <div class="stat-lbl">próx. ciclo (seg)</div>
+    </div>
+  </div>
+
+  <div class="body-row">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="nav-grp">
+        <div class="nav-grp-lbl">visualização</div>
+        <div class="nav-btn active" onclick="goPanel('log',this)"><i class="ti ti-terminal-2"></i>Log de execução</div>
+        <div class="nav-btn" onclick="goPanel('mapa',this)"><i class="ti ti-sitemap"></i>Mapeamento</div>
+        <div class="nav-btn" onclick="goPanel('usuarios',this)"><i class="ti ti-users"></i>Usuários</div>
+        <div class="nav-btn" onclick="goPanel('config',this)"><i class="ti ti-adjustments-horizontal"></i>Configurações</div>
+      </div>
+      <div class="nav-div"></div>
+      <div class="nav-grp">
+        <div class="nav-grp-lbl">controle</div>
+        <button class="run-btn" id="run-btn" onclick="toggleRun()">
+          <i class="ti ti-player-play" id="run-icon"></i>
+          <span id="run-lbl">Iniciar automação</span>
+        </button>
+        <div class="nav-btn" onclick="doToken()"><i class="ti ti-key"></i>Atualizar token</div>
+        <div class="nav-btn" onclick="clearLog()"><i class="ti ti-eraser"></i>Limpar log</div>
+        <div class="nav-btn" onclick="exportConfig()"><i class="ti ti-download"></i>Exportar config</div>
+      </div>
+      <div class="cred-box">
+        <div class="cred-ttl">credenciais betha</div>
+        <input class="inp" type="text" id="inp-user" placeholder="Usuário" value="script.pessoal"/>
+        <input class="inp" type="password" id="inp-pass" placeholder="Senha" value="Seplag"/>
+        <button class="btn-sec" onclick="saveCreds()">salvar credenciais</button>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <div class="tab-row">
+        <div class="tab active" data-panel="log" onclick="switchTab(this)"><i class="ti ti-terminal-2"></i>Log</div>
+        <div class="tab" data-panel="mapa" onclick="switchTab(this)"><i class="ti ti-sitemap"></i>Mapeamento</div>
+        <div class="tab" data-panel="usuarios" onclick="switchTab(this)"><i class="ti ti-users"></i>Usuários</div>
+        <div class="tab" data-panel="config" onclick="switchTab(this)"><i class="ti ti-adjustments-horizontal"></i>Config</div>
+      </div>
+
+      <!-- LOG PANEL -->
+      <div class="panel active" id="panel-log">
+        <div class="mini-grid">
+          <div class="mini-card">
+            <div class="mc-lbl">último ciclo</div>
+            <div class="mc-val" id="mc-ultimo">—</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-lbl">status</div>
+            <div class="mc-val" id="mc-status" style="color:var(--text3)">aguardando início</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-lbl">fluxo pendentes</div>
+            <div class="mc-val" id="mc-pend" style="color:var(--text3)">—</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-lbl">fluxo confirmações</div>
+            <div class="mc-val" id="mc-conf" style="color:var(--text3)">—</div>
+          </div>
+        </div>
+        <div class="log-hdr">
+          <span class="log-hdr-ttl">saída do sistema</span>
+          <span style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-left:auto" id="log-count">0 entradas</span>
+        </div>
+        <div class="log-area" id="log-area">
+          <div class="log-line"><span class="lt">--:--:--</span><span class="lv-dim">Sistema inicializado. Aguardando início da automação.</span></div>
+        </div>
+      </div>
+
+      <!-- MAPEAMENTO PANEL -->
+      <div class="panel" id="panel-mapa">
+        <div class="toolbar">
+          <input class="srch" id="srch-mapa" placeholder="Buscar por ID, nome do assunto ou responsável..." oninput="renderMapa()"/>
+          <button class="tbtn primary" onclick="openModal('modal-nova-regra')"><i class="ti ti-plus"></i>Nova regra</button>
+          <button class="tbtn" onclick="exportPy()"><i class="ti ti-download"></i>Exportar .py</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:90px">ID</th>
+                <th>Assunto</th>
+                <th>Responsáveis</th>
+                <th style="width:90px">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tb-mapa"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- USUÁRIOS PANEL -->
+      <div class="panel" id="panel-usuarios">
+        <div class="toolbar">
+          <input class="srch" id="srch-usr" placeholder="Buscar login ou nome..." oninput="renderUsuarios()"/>
+          <button class="tbtn primary" onclick="openModal('modal-novo-user')"><i class="ti ti-user-plus"></i>Novo usuário</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:160px">Login</th>
+                <th>Nome completo</th>
+                <th style="width:100px">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tb-usr"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CONFIG PANEL -->
+      <div class="panel" id="panel-config">
+        <div class="cfg-card">
+          <div class="cfg-ttl">controle de execução</div>
+          <div class="row-cfg">
+            <label>Intervalo (segundos)</label>
+            <input type="range" min="5" max="300" step="1" value="20" id="sl-iv" oninput="document.getElementById('iv-val').textContent=this.value+'s'"/>
+            <span class="val" id="iv-val">20s</span>
+          </div>
+          <div class="row-cfg">
+            <label>Timeout API (segundos)</label>
+            <input type="range" min="5" max="120" step="1" value="30" id="sl-to" oninput="document.getElementById('to-val').textContent=this.value+'s'"/>
+            <span class="val" id="to-val">30s</span>
+          </div>
+          <div class="row-cfg">
+            <label>Máximo por ciclo</label>
+            <input type="range" min="1" max="50" step="1" value="20" id="sl-lim" oninput="document.getElementById('lim-val').textContent=this.value"/>
+            <span class="val" id="lim-val">20</span>
+          </div>
+        </div>
+        <div class="cfg-card">
+          <div class="cfg-ttl">credencial google sheets</div>
+          <div class="row-cfg" style="margin-bottom:0">
+            <label>Arquivo JSON</label>
+            <input class="inp" style="flex:1;margin:0" id="inp-cred" placeholder="Caminho do arquivo credentials.json..."/>
+          </div>
+        </div>
+        <div class="cfg-card">
+          <div class="cfg-ttl">regras especiais</div>
+          <div class="rule-row">
+            <span style="font-family:var(--mono);font-size:12px;color:var(--text2)">Assunto <span style="color:var(--amber)">523406</span> → fillype21 (regra fixa)</span>
+            <span class="pill-on">ATIVA</span>
+          </div>
+        </div>
+        <div class="cfg-card">
+          <div class="cfg-ttl">informações do sistema</div>
+          <div class="sys-row"><span class="sys-k">Sheet ID</span><span class="sys-v">1u86hMp5hWqQ9UAMeU9dY2PRxq0UJjTcjutc4up6sUSQ</span></div>
+          <div class="sys-row"><span class="sys-k">GID</span><span class="sys-v">753240910</span></div>
+          <div class="sys-row"><span class="sys-k">Base API</span><span class="sys-v">api.protocolo.betha.cloud</span></div>
+          <div class="sys-row"><span class="sys-k">Versão</span><span class="sys-v">2.0.0</span></div>
+          <div class="sys-row"><span class="sys-k">Fluxos ativos</span><span class="sys-v">pendentes + confirmações</span></div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /body-row -->
+</div><!-- /app -->
+
+<!-- MODAL: adicionar responsável a assunto -->
+<div class="overlay" id="modal-add-resp">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-ttl" id="modal-add-resp-ttl">adicionar responsável</span>
+      <button class="modal-x" onclick="closeModal('modal-add-resp')">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="mf-lbl">Selecionar responsável</label>
+      <select class="mf-sel" id="sel-add-resp"></select>
+    </div>
+    <div class="modal-ftr">
+      <button class="mbtn cancel" onclick="closeModal('modal-add-resp')">Cancelar</button>
+      <button class="mbtn" onclick="confirmAddResp()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: nova regra de mapeamento -->
+<div class="overlay" id="modal-nova-regra">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-ttl">nova regra de mapeamento</span>
+      <button class="modal-x" onclick="closeModal('modal-nova-regra')">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="mf-lbl">ID do assunto</label>
+      <input class="mf-inp" type="number" id="inp-nr-id" placeholder="ex: 275563"/>
+      <label class="mf-lbl">Nome do assunto (opcional)</label>
+      <input class="mf-inp" type="text" id="inp-nr-nome" placeholder="ex: ABONO DE PERMANÊNCIA"/>
+      <label class="mf-lbl">Responsável inicial</label>
+      <select class="mf-sel" id="sel-nr-user"></select>
+    </div>
+    <div class="modal-ftr">
+      <button class="mbtn cancel" onclick="closeModal('modal-nova-regra')">Cancelar</button>
+      <button class="mbtn" onclick="confirmNovaRegra()">Criar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: novo usuário -->
+<div class="overlay" id="modal-novo-user">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-ttl">novo usuário</span>
+      <button class="modal-x" onclick="closeModal('modal-novo-user')">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="mf-lbl">Login (username Betha)</label>
+      <input class="mf-inp" type="text" id="inp-nu-login" placeholder="ex: joao.silva"/>
+      <label class="mf-lbl">Nome completo</label>
+      <input class="mf-inp" type="text" id="inp-nu-nome" placeholder="ex: JOÃO DA SILVA"/>
+    </div>
+    <div class="modal-ftr">
+      <button class="mbtn cancel" onclick="closeModal('modal-novo-user')">Cancelar</button>
+      <button class="mbtn" onclick="confirmNovoUser()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: editar usuário -->
+<div class="overlay" id="modal-edit-user">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-ttl">editar usuário</span>
+      <button class="modal-x" onclick="closeModal('modal-edit-user')">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="mf-lbl">Login</label>
+      <input class="mf-inp" type="text" id="inp-eu-login" readonly style="color:var(--text3)"/>
+      <label class="mf-lbl">Nome completo</label>
+      <input class="mf-inp" type="text" id="inp-eu-nome"/>
+    </div>
+    <div class="modal-ftr">
+      <button class="mbtn cancel" onclick="closeModal('modal-edit-user')">Cancelar</button>
+      <button class="mbtn" onclick="confirmEditUser()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DADOS
+// ============================================================
+const ASSUNTOS_NOME = {
+  275563:"ABONO DE PERMANÊNCIA",275564:"ADEQUAÇÃO DE ANUÊNIO",275566:"ADICIONAL DE PERMANÊNCIA",
+  410015:"ADMISSÃO DE SERVIDOR EFETIVO EM CARGO DE COMISSÃO",
+  280007:"ADMISSÃO DE SERVIDORES COMISSIONADOS",
+  288904:"ADMISSÃO DE SERVIDORES CONTRATADOS (EDUCAÇÃO)",
+  288905:"ADMISSÃO DE SERVIDORES CONTRATADOS (SAÚDE)",
+  280008:"ADMISSÃO DE SERVIDORES CONTRATADOS (SEPLAG)",
+  488144:"ADMISSÃO DE SERVIDORES DO PROGRAMA MAIS MÉDICOS",
+  280009:"ADMISSÃO DE SERVIDORES EFETIVOS",
+  288903:"ADMISSÃO ESTAGIÁRIO EXTRACURRICULAR (EDUCAÇÃO)",
+  280010:"ADMISSÃO ESTAGIÁRIO EXTRACURRICULAR (SEPLAG)",
+  469236:"ALTERAÇÃO DE NOME",
+  282601:"ATUALIZAÇÃO DE CNH",283301:"ATUALIZAÇÃO DE CONSELHO DE CLASSE",379884:"ATUALIZAÇÃO DE PENSÃO",
+  275605:"AUXÍLIO FUNERAL",275606:"AUXÍLIO NATALIDADE",
+  275757:"CERTIDÃO DE TEMPO DE CONTRIBUIÇÃO",
+  275633:"COMPROVANTE DE NÍVEL ESCOLAR",275636:"CÓPIA DE DOCUMENTO DO ARQUIVO FUNCIONAL",
+  275643:"DECLARAÇÃO DO EMPREGADOR (PARA O INSS)",
+  281626:"DECLARAÇÃO PARA COMPROVAÇÃO DE VÍNCULO",
+  275644:"DECLARAÇÃO PARA PROCESSO SELETIVO",
+  283186:"DEMISSÃO DE EMPREGADO PÚBLICO (CELETISTA)",
+  275656:"EMISSÃO DE PPP",
+  281621:"EXONERAÇÃO DE CARGO - COMISSIONADO",
+  275657:"EXONERAÇÃO DE CARGO - EFETIVO",
+  275659:"FÉRIAS PRÊMIO",
+  442186:"PREVIDÊNCIA COMPLEMENTAR",
+  385990:"FOLGA (SEMDS)",385993:"FOLGA (SEMED)",385998:"FOLGA (SEMUSA)",385988:"FOLGA (SEPLAG)",
+  542649:"—",542650:"—"
+};
+
+let USUARIOS = {
+  "tetraetila":"ADILSON NUNES FERNANDES",
+  "fncordeiro":"Flavia Nogueira Cordeiro",
+  "marcos.paulo001":"Marcos Paulo Vieira",
+  "mvpsantana-div":"MARCUS VINICIUS PENIDO SANTANA",
+  "silas.silva":"SILAS NEVES DA SILVA",
+  "thiago_nunes":"Thiago Nunes Lemos",
+  "VictorHugo.":"VICTOR HUGO MARCAL GONCALVES FERNANDES",
+  "mdsantos1":"Marise Das Dores Santos Bernardo",
+  "alexandre.gd":"ALEXANDRE GONTIJO DUCA",
+  "acoliveira1":"ANA CAROLINA DE OLIVEIRA",
+  "DeboraJeniffer":"DEBORA JENIFFER COUTO PINTO",
+  "Ma1laf4ziC":"DEBORAH AZEVEDO XAVIER",
+  "carolinalopes":"ANA CAROLINA LOPES DA SILVA",
+  "cfmateus":"Cacilda Fernandes Mateus",
+  "enosilva":"Elania Natalina De Oliveira Silva",
+  "mateusext":"MATEUS CORDEIRO COSTA",
+  "Clismandiego_":"CLISMAN DIEGO DA SILVA",
+  "script.pessoal":"Script Setor Pessoal",
+  "luiz.hcferreira":"LUIZ HENRIQUE CAMPOS FERREIRA",
+  "Edferreira1":"Edneia De Deus Ferreira",
+  "ialara":"Igor Andrade Lara",
+  "fillype21":"Fillype Pereira Silva"
+};
+
+let MAPA = {
+  275563:["cfmateus"],275564:["fncordeiro"],275566:["cfmateus"],
+  288904:["enosilva"],288903:["Clismandiego_"],280010:["Clismandiego_"],
+  488144:["Clismandiego_"],280007:["enosilva"],410015:["enosilva"],280008:["enosilva"],
+  379884:["fncordeiro"],275605:["cfmateus"],
+  275757:["enosilva","DeboraJeniffer"],275657:["cfmateus","DeboraJeniffer"],
+  280009:["enosilva"],288905:["enosilva"],469236:["Clismandiego_"],
+  282601:["marcos.paulo001"],283301:["marcos.paulo001"],
+  275643:["acoliveira1","cfmateus","enosilva","DeboraJeniffer","Ma1laf4ziC","Edferreira1"],
+  281626:["acoliveira1","cfmateus","enosilva","fncordeiro","DeboraJeniffer","Ma1laf4ziC"],
+  275644:["acoliveira1","cfmateus","enosilva","fncordeiro","DeboraJeniffer","Ma1laf4ziC"],
+  283186:["acoliveira1"],
+  275656:["mdsantos1","Edferreira1","Ma1laf4ziC"],
+  281621:["Clismandiego_"],275659:["Clismandiego_"],442186:["Clismandiego_"],
+  385990:["Clismandiego_"],385993:["Clismandiego_"],385998:["Clismandiego_"],
+  385988:["Clismandiego_"],275633:["Clismandiego_"],
+  542649:["fillype21"],542650:["ialara"]
+};
+
+// ============================================================
+// ESTADO
+// ============================================================
+let running=false, ciclos=0, okCount=0, errCount=0;
+let countdown=0, cdownTimer=null, cycleTimer=null;
+let logCount=0, _editTarget=null, _editUserLogin=null;
+
+// ============================================================
+// RELÓGIO
+// ============================================================
+function tick(){
+  const n=new Date();
+  document.getElementById('clock').textContent=n.toLocaleTimeString('pt-BR');
+}
+setInterval(tick,1000); tick();
+
+// ============================================================
+// LOG
+// ============================================================
+function log(msg, tipo='dim'){
+  const area=document.getElementById('log-area');
+  const t=new Date().toLocaleTimeString('pt-BR');
+  const d=document.createElement('div');
+  d.className='log-line';
+  d.innerHTML=`<span class="lt">${t}</span><span class="lv-${tipo}">${msg}</span>`;
+  area.appendChild(d);
+  area.scrollTop=area.scrollHeight;
+  logCount++;
+  document.getElementById('log-count').textContent=logCount+' entradas';
+}
+
+function clearLog(){
+  document.getElementById('log-area').innerHTML='';
+  logCount=0;
+  document.getElementById('log-count').textContent='0 entradas';
+  toast('Log limpo');
+}
+
+// ============================================================
+// TABS / PANELS
+// ============================================================
+function switchTab(el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const name=el.dataset.panel;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(name==='mapa') renderMapa();
+  if(name==='usuarios') renderUsuarios();
+}
+
+function goPanel(name,el){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.classList.toggle('active', t.dataset.panel===name);
+  });
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(name==='mapa') renderMapa();
+  if(name==='usuarios') renderUsuarios();
+}
+
+// ============================================================
+// AUTOMAÇÃO (SIMULAÇÃO)
+// ============================================================
+function toggleRun(){
+  running=!running;
+  const btn=document.getElementById('run-btn');
+  const icon=document.getElementById('run-icon');
+  const lbl=document.getElementById('run-lbl');
+  const dot=document.getElementById('dot');
+  const stxt=document.getElementById('status-txt');
+  const mcs=document.getElementById('mc-status');
+
+  if(running){
+    btn.classList.add('stop');
+    icon.className='ti ti-player-stop';
+    lbl.textContent='Parar automação';
+    dot.className='status-dot';
+    stxt.textContent='EXECUTANDO';
+    mcs.textContent='executando'; mcs.style.color='var(--green)';
+    log('━━━ Automação iniciada ━━━','info');
+    log('Obtendo token de autenticação...','dim');
+    setTimeout(()=>{
+      log('✔ Token carregado do arquivo config.json','ok');
+      executarCiclo();
+    },800);
+  } else {
+    btn.classList.remove('stop');
+    icon.className='ti ti-player-play';
+    lbl.textContent='Iniciar automação';
+    dot.className='status-dot idle';
+    stxt.textContent='AGUARDANDO';
+    mcs.textContent='parado'; mcs.style.color='var(--text3)';
+    clearTimeout(cycleTimer);
+    clearInterval(cdownTimer);
+    countdown=0;
+    document.getElementById('sv-next').textContent='—';
+    log('━━━ Automação parada ━━━','warn');
+  }
+}
+
+function executarCiclo(){
+  if(!running) return;
+  ciclos++;
+  document.getElementById('sv-ciclos').textContent=ciclos;
+  const sc=document.getElementById('sc-ciclos');
+  sc.style.setProperty('--w', Math.min(ciclos*5,100)+'%');
+  const agora=new Date().toLocaleTimeString('pt-BR');
+  document.getElementById('mc-ultimo').textContent=agora;
+  log(`— Ciclo ${ciclos} iniciado —`,'dim');
+
+  // Simula fluxo pendentes
+  setTimeout(()=>{
+    log('[PENDENTES] Buscando processos com situação PENDENTE...','info');
+    const nPend=Math.floor(Math.random()*3);
+    document.getElementById('mc-pend').textContent=nPend===0?'nenhum encontrado':`${nPend} processado(s)`;
+    document.getElementById('mc-pend').style.color=nPend===0?'var(--text3)':'var(--green)';
+    if(nPend===0){
+      log('[PENDENTES] Nenhum processo pendente encontrado.','dim');
+    } else {
+      for(let i=0;i<nPend;i++){
+        const ids=Object.keys(MAPA);
+        const id=ids[Math.floor(Math.random()*ids.length)];
+        const resp=MAPA[id][0];
+        const num=`2025/${String(Math.floor(Math.random()*9999)).padStart(4,'0')}`;
+        log(`  📄 Processo ${num} | Assunto ${id} — ${ASSUNTOS_NOME[id]||'—'}`,'norm');
+        log(`  ✔ PROTOCOLADO COM SUCESSO`,'ok');
+        log(`  📤 Transferindo para: ${resp} (${USUARIOS[resp]||resp})`,'info');
+        log(`  ✔ Transferência concluída`,'ok');
+        log(`  📊 Salvo na planilha`,'ok');
+        okCount++;
+      }
+      document.getElementById('sv-ok').textContent=okCount;
+      document.getElementById('sc-ok').style.setProperty('--w',Math.min(okCount*10,100)+'%');
+    }
+    // Fluxo confirmações
+    setTimeout(()=>{
+      log('[CONFIRMAÇÕES] Buscando andamentos para confirmar...','info');
+      const nConf=Math.floor(Math.random()*2);
+      document.getElementById('mc-conf').textContent=nConf===0?'nenhuma pendente':`${nConf} confirmada(s)`;
+      document.getElementById('mc-conf').style.color=nConf===0?'var(--text3)':'var(--teal)';
+      if(nConf===0){
+        log('[CONFIRMAÇÕES] Nenhuma confirmação pendente.','dim');
+      } else {
+        const ids=Object.keys(MAPA);
+        const id=ids[Math.floor(Math.random()*ids.length)];
+        const resp=MAPA[id][0];
+        const num=`2025/${String(Math.floor(Math.random()*9999)).padStart(4,'0')}`;
+        log(`  📄 Processo ${num} | ${ASSUNTOS_NOME[id]||id}`,'norm');
+        log(`  ✔ ANDAMENTO CONFIRMADO`,'ok');
+        log(`  📤 Transferindo para: ${resp}`,'info');
+        log(`  ✔ Transferência OK`,'ok');
+        okCount++;
+        document.getElementById('sv-ok').textContent=okCount;
+      }
+      agendarProximo();
+    },600);
+  },500);
+}
+
+function agendarProximo(){
+  if(!running) return;
+  const iv=parseInt(document.getElementById('sl-iv').value)||20;
+  countdown=iv;
+  document.getElementById('sv-next').textContent=countdown;
+  clearInterval(cdownTimer);
+  cdownTimer=setInterval(()=>{
+    if(!running){clearInterval(cdownTimer);return;}
+    countdown--;
+    document.getElementById('sv-next').textContent=countdown>0?countdown:'...';
+    const sc=document.getElementById('sc-ciclos').parentElement.querySelector('.stat-cell:last-child');
+    if(countdown<=0){
+      clearInterval(cdownTimer);
+      document.getElementById('sv-next').textContent='...';
+      cycleTimer=setTimeout(executarCiclo,200);
+    }
+  },1000);
+}
+
+function doToken(){
+  log('Iniciando Chrome para autenticação...','warn');
+  toast('Abrindo navegador para captura de token...');
+  setTimeout(()=>{
+    log('✔ Token capturado e salvo em config.json','ok');
+    toast('Token atualizado com sucesso!');
+  },1800);
+}
+
+function saveCreds(){
+  const u=document.getElementById('inp-user').value.trim();
+  const p=document.getElementById('inp-pass').value.trim();
+  if(!u||!p){toast('Preencha usuário e senha','err');return;}
+  toast(`Credenciais salvas — usuário: ${u}`);
+  log(`Credenciais salvas (usuário: ${u})`,'ok');
+}
+
+// ============================================================
+// MAPEAMENTO
+// ============================================================
+function nomeAssunto(id){
+  return ASSUNTOS_NOME[id]||'—';
+}
+
+function renderMapa(){
+  const f=(document.getElementById('srch-mapa').value||'').toLowerCase();
+  const tbody=document.getElementById('tb-mapa');
+  const ids=Object.keys(MAPA).filter(id=>{
+    if(!f) return true;
+    const nome=(ASSUNTOS_NOME[id]||'').toLowerCase();
+    const resps=MAPA[id].join(' ').toLowerCase();
+    const nomes=MAPA[id].map(u=>(USUARIOS[u]||'').toLowerCase()).join(' ');
+    return id.includes(f)||nome.includes(f)||resps.includes(f)||nomes.includes(f);
+  });
+  if(!ids.length){
+    tbody.innerHTML=`<tr><td colspan="4"><div class="empty-state"><i class="ti ti-inbox"></i><p>nenhum resultado encontrado</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML=ids.map(id=>{
+    const tags=MAPA[id].map(u=>
+      `<span class="tag-user">${u}<span class="tag-rm" onclick="removeResp(${id},'${u}')" title="Remover">×</span></span>`
+    ).join('');
+    const nome=nomeAssunto(id);
+    return `<tr>
+      <td><span class="badge-id">${id}</span></td>
+      <td><span class="badge-assunto">${nome}</span></td>
+      <td>${tags}<button class="add-tag" onclick="abrirAddResp(${id})"><i class="ti ti-plus" style="font-size:11px"></i> add</button></td>
+      <td><div class="row-acts">
+        <button class="act del" onclick="deleteRegra(${id})">remover</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+function removeResp(id,user){
+  MAPA[id]=MAPA[id].filter(u=>u!==user);
+  if(!MAPA[id].length) delete MAPA[id];
+  renderMapa();
+  toast(`${user} removido do assunto ${id}`);
+  log(`Responsável ${user} removido do assunto ${id}`, 'warn');
+}
+
+function deleteRegra(id){
+  delete MAPA[id];
+  renderMapa();
+  toast(`Regra do assunto ${id} removida`);
+  log(`Regra do assunto ${id} (${nomeAssunto(id)}) removida`, 'warn');
+}
+
+function abrirAddResp(id){
+  _editTarget=id;
+  document.getElementById('modal-add-resp-ttl').textContent=
+    `Adicionar responsável — ${id} · ${nomeAssunto(id)}`;
+  const sel=document.getElementById('sel-add-resp');
+  sel.innerHTML='';
+  Object.entries(USUARIOS).forEach(([login,nome])=>{
+    if(!MAPA[id]||!MAPA[id].includes(login)){
+      const o=document.createElement('option');
+      o.value=login;
+      o.textContent=`${login} — ${nome}`;
+      sel.appendChild(o);
+    }
+  });
+  if(!sel.options.length){
+    toast('Todos os usuários já estão atribuídos a este assunto');
+    return;
+  }
+  openModal('modal-add-resp');
+}
+
+function confirmAddResp(){
+  const u=document.getElementById('sel-add-resp').value;
+  if(!u) return;
+  if(!MAPA[_editTarget]) MAPA[_editTarget]=[];
+  if(!MAPA[_editTarget].includes(u)){
+    MAPA[_editTarget].push(u);
+    toast(`${u} adicionado ao assunto ${_editTarget}`);
+    log(`Responsável ${u} adicionado ao assunto ${_editTarget} (${nomeAssunto(_editTarget)})`,'ok');
+  }
+  closeModal('modal-add-resp');
+  renderMapa();
+}
+
+function preencherSelUsuario(selId){
+  const sel=document.getElementById(selId);
+  sel.innerHTML='';
+  Object.entries(USUARIOS).forEach(([login,nome])=>{
+    const o=document.createElement('option');
+    o.value=login;
+    o.textContent=`${login} — ${nome}`;
+    sel.appendChild(o);
+  });
+}
+
+function confirmNovaRegra(){
+  const id=parseInt(document.getElementById('inp-nr-id').value);
+  const nome=document.getElementById('inp-nr-nome').value.trim();
+  const u=document.getElementById('sel-nr-user').value;
+  if(!id||!u){toast('Preencha o ID e selecione um responsável','err');return;}
+  if(MAPA[id]){toast(`Assunto ${id} já possui mapeamento. Adicione responsável pela tabela.`,'err');return;}
+  MAPA[id]=[u];
+  if(nome) ASSUNTOS_NOME[id]=nome.toUpperCase();
+  renderMapa();
+  toast(`Regra criada para assunto ${id}`);
+  log(`Nova regra: assunto ${id} → ${u}`,'ok');
+  closeModal('modal-nova-regra');
+  document.getElementById('inp-nr-id').value='';
+  document.getElementById('inp-nr-nome').value='';
+}
+
+function exportPy(){
+  const lines=["MAPEAMENTO_ASSUNTOS = {"];
+  const ids=Object.keys(MAPA);
+  ids.forEach((id,i)=>{
+    const users=MAPA[id].map(u=>`"${u}"`).join(', ');
+    const nome=ASSUNTOS_NOME[id]?`  # ${ASSUNTOS_NOME[id]}`:'';
+    lines.push(`    ${id}: [${users}]${i<ids.length-1?',':''}${nome}`);
+  });
+  lines.push("}");
+  const blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='mapeamento_assuntos.py';
+  a.click();
+  toast('Exportado como mapeamento_assuntos.py');
+}
+
+// ============================================================
+// USUÁRIOS
+// ============================================================
+function renderUsuarios(){
+  const f=(document.getElementById('srch-usr').value||'').toLowerCase();
+  const tbody=document.getElementById('tb-usr');
+  const entries=Object.entries(USUARIOS).filter(([login,nome])=>{
+    if(!f) return true;
+    return login.toLowerCase().includes(f)||nome.toLowerCase().includes(f);
+  });
+  if(!entries.length){
+    tbody.innerHTML=`<tr><td colspan="3"><div class="empty-state"><i class="ti ti-user-off"></i><p>nenhum usuário encontrado</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML=entries.map(([login,nome])=>`
+    <tr>
+      <td><span class="badge-id" style="color:var(--teal);background:var(--teal-bg);border-color:rgba(45,212,191,.2)">${login}</span></td>
+      <td style="font-family:var(--sans);font-size:12px;color:var(--text2)">${nome}</td>
+      <td><div class="row-acts">
+        <button class="act" onclick="abrirEditUser('${login}')">editar</button>
+        <button class="act del" onclick="deleteUser('${login}')">remover</button>
+      </div></td>
+    </tr>`
+  ).join('');
+}
+
+function abrirEditUser(login){
+  _editUserLogin=login;
+  document.getElementById('inp-eu-login').value=login;
+  document.getElementById('inp-eu-nome').value=USUARIOS[login]||'';
+  openModal('modal-edit-user');
+}
+
+function confirmEditUser(){
+  const nome=document.getElementById('inp-eu-nome').value.trim();
+  if(!nome){toast('Informe o nome completo','err');return;}
+  USUARIOS[_editUserLogin]=nome;
+  renderUsuarios();
+  toast(`Usuário ${_editUserLogin} atualizado`);
+  log(`Usuário ${_editUserLogin} → nome atualizado para: ${nome}`,'ok');
+  closeModal('modal-edit-user');
+}
+
+function deleteUser(login){
+  delete USUARIOS[login];
+  Object.keys(MAPA).forEach(id=>{
+    MAPA[id]=MAPA[id].filter(u=>u!==login);
+    if(!MAPA[id].length) delete MAPA[id];
+  });
+  renderUsuarios();
+  toast(`Usuário ${login} removido`);
+  log(`Usuário ${login} removido do sistema e de todos os mapeamentos`,'warn');
+}
+
+function confirmNovoUser(){
+  const login=document.getElementById('inp-nu-login').value.trim();
+  const nome=document.getElementById('inp-nu-nome').value.trim();
+  if(!login||!nome){toast('Preencha login e nome','err');return;}
+  if(USUARIOS[login]){toast('Este login já existe','err');return;}
+  USUARIOS[login]=nome;
+  renderUsuarios();
+  toast(`Usuário ${login} adicionado`);
+  log(`Novo usuário: ${login} — ${nome}`,'ok');
+  closeModal('modal-novo-user');
+  document.getElementById('inp-nu-login').value='';
+  document.getElementById('inp-nu-nome').value='';
+}
+
+// ============================================================
+// EXPORT CONFIG COMPLETO
+// ============================================================
+function exportConfig(){
+  const iv=document.getElementById('sl-iv').value;
+  const to=document.getElementById('sl-to').value;
+  const lim=document.getElementById('sl-lim').value;
+  const user=document.getElementById('inp-user').value;
+  const lines=[
+    "# Configuração exportada do Betha Dashboard",
+    `# Gerado em: ${new Date().toLocaleString('pt-BR')}`,
+    "",
+    "USUARIOS = {",
+    ...Object.entries(USUARIOS).map(([k,v],i,a)=>`    "${k}": "${v}"${i<a.length-1?',':''}`),
+    "}",
+    "",
+    "MAPEAMENTO_ASSUNTOS = {",
+    ...Object.keys(MAPA).map((id,i,a)=>{
+      const users=MAPA[id].map(u=>`"${u}"`).join(', ');
+      const nome=ASSUNTOS_NOME[id]?`  # ${ASSUNTOS_NOME[id]}`:'';
+      return `    ${id}: [${users}]${i<a.length-1?',':''}${nome}`;
+    }),
+    "}",
+    "",
+    `TEMPO_ESPERA = ${iv}`,
+    `TIMEOUT_API = ${to}`,
+    `LIMITE_POR_CICLO = ${lim}`,
+    `BETHA_USER = "${user}"`,
+  ];
+  const blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='betha_config_export.py';
+  a.click();
+  toast('Configuração completa exportada');
+}
+
+// ============================================================
+// MODAIS
+// ============================================================
+function openModal(id){
+  if(id==='modal-nova-regra') preencherSelUsuario('sel-nr-user');
+  if(id==='modal-novo-user'){
+    document.getElementById('inp-nu-login').value='';
+    document.getElementById('inp-nu-nome').value='';
+  }
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open'));
+});
+
+// ============================================================
+// TOAST
+// ============================================================
+let toastTimer=null;
+function toast(msg,tipo=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast show'+(tipo==='err'?' err-t':'');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// INIT
+renderMapa();
+renderUsuarios();
+</script>
+</body>
+</html>
